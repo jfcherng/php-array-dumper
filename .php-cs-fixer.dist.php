@@ -6,14 +6,8 @@ $config = (new PhpCsFixer\Config())
     ->setCacheFile(__DIR__ . '/.php-cs-fixer.cache')
     ->setRiskyAllowed(true)
     ->setRules([
-        '@PHP71Migration' => true,
-        '@PHP71Migration:risky' => true,
-        '@PHP73Migration' => true,
-        '@PHP74Migration' => true,
-        '@PHP74Migration:risky' => true,
-        '@PHP80Migration' => true,
-        '@PHP80Migration:risky' => true,
-        '@PHP81Migration' => false,
+        '@PHP8x3Migration' => true,
+        '@PHP8x2Migration:risky' => true,
         '@PhpCsFixer' => true,
         '@PhpCsFixer:risky' => true,
         '@PSR12' => true,
@@ -26,10 +20,11 @@ $config = (new PhpCsFixer\Config())
         'combine_consecutive_unsets' => true,
         'combine_nested_dirname' => true,
         'comment_to_phpdoc' => true,
-        'compact_nullable_typehint' => true,
+        'compact_nullable_type_declaration' => true,
         'concat_space' => ['spacing' => 'one'],
+        // newer @Symfony:risky removes strict_types declarations by default
+        'declare_strict_types' => ['strategy' => 'enforce'],
         'echo_tag_syntax' => ['format' => 'short'],
-        'escape_implicit_backslashes' => false,
         'fully_qualified_strict_types' => true,
         'heredoc_indentation' => false, // disabling this makes test cases more readable
         'linebreak_after_opening_tag' => true,
@@ -38,7 +33,7 @@ $config = (new PhpCsFixer\Config())
         'multiline_whitespace_before_semicolons' => ['strategy' => 'new_line_for_chained_calls'],
         'native_constant_invocation' => ['scope' => 'all'],
         'native_function_invocation' => ['scope' => 'all', 'include' => ['@compiler_optimized']],
-        'native_function_type_declaration_casing' => true,
+        'native_type_declaration_casing' => true,
         'no_alternative_syntax' => true,
         'no_null_property_initialization' => true,
         'no_superfluous_elseif' => true,
@@ -68,6 +63,7 @@ $config = (new PhpCsFixer\Config())
         'static_lambda' => false,
         'strict_comparison' => false,
         'strict_param' => false,
+        'string_implicit_backslashes' => false,
         'string_line_ending' => true,
         'trailing_comma_in_multiline' => ['after_heredoc' => true, 'elements' => ['arrays', 'arguments']],
         'yoda_style' => false,

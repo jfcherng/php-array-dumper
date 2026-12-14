@@ -4,21 +4,18 @@ declare(strict_types=1);
 
 namespace Jfcherng\ArrayDumper\Test\Dumper;
 
+use Jfcherng\ArrayDumper\Dumper\XmlDumper;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
- * @coversNothing
- *
  * @internal
  */
-final class XmlDumperTest extends AbstractDumperTest
+#[CoversClass(XmlDumper::class)]
+final class XmlDumperTest extends AbstractDumperTestCase
 {
-    /**
-     * {@inheritdoc}
-     */
     protected static $dumperName = 'xml';
 
-    /**
-     * {@inheritdoc}
-     */
     protected static $dumperOptions = [
         'encoding' => 'UTF-8',
         'keySpaceToUnderscore' => true,
@@ -29,11 +26,23 @@ final class XmlDumperTest extends AbstractDumperTest
     ];
 
     /**
+     * Test XmlDumper::dump().
+     *
+     * @param array  $input  the input
+     * @param string $output the expected output
+     */
+    #[DataProvider('provideDumpCases')]
+    public function testDump(array $input, string $output): void
+    {
+        self::assertSame($output, rtrim(self::$dumper->dump($input)));
+    }
+
+    /**
      * Provides testcases.
      *
      * @return array the testcases
      */
-    public function dumperDumpDataProvider(): array
+    public static function provideDumpCases(): iterable
     {
         return [
             [
@@ -63,19 +72,5 @@ final class XmlDumperTest extends AbstractDumperTest
                 EOT,
             ],
         ];
-    }
-
-    /**
-     * Test XmlDumper::dump().
-     *
-     * @covers \Jfcherng\ArrayDumper\Dumper\XmlDumper::dump
-     * @dataProvider dumperDumpDataProvider
-     *
-     * @param array  $input  the input
-     * @param string $output the expected output
-     */
-    public function testDump(array $input, string $output): void
-    {
-        static::assertSame($output, rtrim(static::$dumper->dump($input)));
     }
 }

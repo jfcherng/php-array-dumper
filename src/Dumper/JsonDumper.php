@@ -22,8 +22,6 @@ final class JsonDumper extends AbstractDumper
     public const PHP_JSON_INDENT = 4;
 
     /**
-     * {@inheritdoc}
-     *
      * @see http://php.net/manual/en/function.json-encode.php
      */
     protected static $optionsDef = [
@@ -37,9 +35,6 @@ final class JsonDumper extends AbstractDumper
         'minify' => false,
     ];
 
-    /**
-     * {@inheritdoc}
-     */
     public function pureDump(array $array): string
     {
         $export = json_encode(
@@ -52,15 +47,13 @@ final class JsonDumper extends AbstractDumper
             $this->options['depth'],
         );
 
-        if ($this->options['indent'] !== static::PHP_JSON_INDENT) {
+        if ($this->options['indent'] !== self::PHP_JSON_INDENT) {
             $export = preg_replace_callback(
                 '/^ ++/umS',
-                function (array $matches): string {
-                    return str_repeat(
-                        ' ',
-                        $this->options['indent'] * \strlen($matches[0]) / static::PHP_JSON_INDENT,
-                    );
-                },
+                fn (array $matches): string => str_repeat(
+                    ' ',
+                    $this->options['indent'] * \strlen($matches[0]) / self::PHP_JSON_INDENT,
+                ),
                 $export,
             );
         }

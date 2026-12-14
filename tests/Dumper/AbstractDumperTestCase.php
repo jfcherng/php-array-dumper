@@ -7,7 +7,7 @@ namespace Jfcherng\ArrayDumper\Test\Dumper;
 use Jfcherng\ArrayDumper\DumperFactory;
 use PHPUnit\Framework\TestCase;
 
-abstract class AbstractDumperTest extends TestCase
+abstract class AbstractDumperTestCase extends TestCase
 {
     /**
      * The short name of the dumper such as 'json', 'php', 'yaml', etc...
@@ -30,9 +30,6 @@ abstract class AbstractDumperTest extends TestCase
      */
     protected static $dumperOptions = [];
 
-    /**
-     * {@inheritdoc}
-     */
     public static function setUpBeforeClass(): void
     {
         static::$dumper = DumperFactory::make(

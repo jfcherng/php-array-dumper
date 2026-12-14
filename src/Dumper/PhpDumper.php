@@ -13,9 +13,6 @@ final class PhpDumper extends AbstractDumper
      */
     public const EXTENSION = 'php';
 
-    /**
-     * {@inheritdoc}
-     */
     protected static $optionsDef = [
         // numbers of spaces used as indentation
         'indent' => 4,
@@ -25,9 +22,6 @@ final class PhpDumper extends AbstractDumper
         'shortArray' => true,
     ];
 
-    /**
-     * {@inheritdoc}
-     */
     protected $template = <<<'EOF'
         <?php
 
@@ -35,9 +29,6 @@ final class PhpDumper extends AbstractDumper
 
         EOF;
 
-    /**
-     * {@inheritdoc}
-     */
     public function pureDump(array $array): string
     {
         $object = json_decode(str_replace(['(', ')'], ['&#40', '&#41'], json_encode($array)), true);

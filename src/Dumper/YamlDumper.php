@@ -14,9 +14,6 @@ final class YamlDumper extends AbstractDumper
      */
     public const EXTENSION = 'yaml';
 
-    /**
-     * {@inheritdoc}
-     */
     protected static $optionsDef = [
         // a bit field of DUMP_* constants to customize the dumped YAML string
         'flags' => 0,
@@ -26,9 +23,6 @@ final class YamlDumper extends AbstractDumper
         'inline' => 2,
     ];
 
-    /**
-     * {@inheritdoc}
-     */
     public function pureDump(array $array): string
     {
         return Yaml::dump(

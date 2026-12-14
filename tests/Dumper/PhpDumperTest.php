@@ -4,21 +4,18 @@ declare(strict_types=1);
 
 namespace Jfcherng\ArrayDumper\Test\Dumper;
 
+use Jfcherng\ArrayDumper\Dumper\PhpDumper;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
- * @coversNothing
- *
  * @internal
  */
-final class PhpDumperTest extends AbstractDumperTest
+#[CoversClass(PhpDumper::class)]
+final class PhpDumperTest extends AbstractDumperTestCase
 {
-    /**
-     * {@inheritdoc}
-     */
     protected static $dumperName = 'php';
 
-    /**
-     * {@inheritdoc}
-     */
     protected static $dumperOptions = [
         'indent' => 4,
         'minify' => false,
@@ -26,11 +23,23 @@ final class PhpDumperTest extends AbstractDumperTest
     ];
 
     /**
+     * Test PhpDumper::dump().
+     *
+     * @param array  $input  the input
+     * @param string $output the expected output
+     */
+    #[DataProvider('provideDumpCases')]
+    public function testDump(array $input, string $output): void
+    {
+        self::assertSame($output, rtrim(self::$dumper->dump($input)));
+    }
+
+    /**
      * Provides testcases.
      *
      * @return array the testcases
      */
-    public function dumperDumpDataProvider(): array
+    public static function provideDumpCases(): iterable
     {
         return [
             [
@@ -60,19 +69,5 @@ final class PhpDumperTest extends AbstractDumperTest
                 EOT,
             ],
         ];
-    }
-
-    /**
-     * Test PhpDumper::dump().
-     *
-     * @covers \Jfcherng\ArrayDumper\Dumper\PhpDumper::dump
-     * @dataProvider dumperDumpDataProvider
-     *
-     * @param array  $input  the input
-     * @param string $output the expected output
-     */
-    public function testDump(array $input, string $output): void
-    {
-        static::assertSame($output, rtrim(static::$dumper->dump($input)));
     }
 }

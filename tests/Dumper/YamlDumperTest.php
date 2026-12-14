@@ -4,32 +4,41 @@ declare(strict_types=1);
 
 namespace Jfcherng\ArrayDumper\Test\Dumper;
 
+use Jfcherng\ArrayDumper\Dumper\YamlDumper;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
- * @coversNothing
- *
  * @internal
  */
-final class YamlDumperTest extends AbstractDumperTest
+#[CoversClass(YamlDumper::class)]
+final class YamlDumperTest extends AbstractDumperTestCase
 {
-    /**
-     * {@inheritdoc}
-     */
     protected static $dumperName = 'yaml';
 
-    /**
-     * {@inheritdoc}
-     */
     protected static $dumperOptions = [
         'indent' => 2,
         'inline' => 2,
     ];
 
     /**
+     * Test YamlDumper::dump().
+     *
+     * @param array  $input  the input
+     * @param string $output the expected output
+     */
+    #[DataProvider('provideDumpCases')]
+    public function testDump(array $input, string $output): void
+    {
+        self::assertSame($output, rtrim(self::$dumper->dump($input)));
+    }
+
+    /**
      * Provides testcases.
      *
      * @return array the testcases
      */
-    public function dumperDumpDataProvider(): array
+    public static function provideDumpCases(): iterable
     {
         return [
             [
@@ -50,19 +59,5 @@ final class YamlDumperTest extends AbstractDumperTest
                 EOT,
             ],
         ];
-    }
-
-    /**
-     * Test YamlDumper::dump().
-     *
-     * @covers \Jfcherng\ArrayDumper\Dumper\YamlDumper::dump
-     * @dataProvider dumperDumpDataProvider
-     *
-     * @param array  $input  the input
-     * @param string $output the expected output
-     */
-    public function testDump(array $input, string $output): void
-    {
-        static::assertSame($output, rtrim(static::$dumper->dump($input)));
     }
 }

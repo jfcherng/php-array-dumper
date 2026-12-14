@@ -32,7 +32,7 @@ final class DumperFactory
      */
     public static function make(string $dumper, ...$args): AbstractDumper
     {
-        $class = static::getClassName($dumper);
+        $class = self::getClassName($dumper);
 
         return new $class(...$args);
     }
@@ -46,13 +46,13 @@ final class DumperFactory
      */
     public static function getInstance(string $dumper): AbstractDumper
     {
-        $class = static::getClassName($dumper);
+        $class = self::getClassName($dumper);
 
-        if (!isset(static::$singletons[$class])) {
-            static::$singletons[$class] = new $class();
+        if (!isset(self::$singletons[$class])) {
+            self::$singletons[$class] = new $class();
         }
 
-        return static::$singletons[$class];
+        return self::$singletons[$class];
     }
 
     /**

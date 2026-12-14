@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <phpunit
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
     backupGlobals="true"
-    backupStaticAttributes="false"
     bootstrap="./tests/bootstrap.php"
+    cacheDirectory=".phpunit.cache"
     defaultTestSuite="All"
     colors="true"
-    verbose="false">
+    displayDetailsOnAllIssues="true"
+    failOnAllIssues="true"
+    requireCoverageMetadata="true">
     <testsuites>
       <testsuite name="All">
         <directory suffix="Test.php">tests/</directory>
       </testsuite>
     </testsuites>
+    <source>
+        <include>
+            <directory>src/</directory>
+        </include>
+    </source>
 </phpunit>

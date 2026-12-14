@@ -14,9 +14,6 @@ final class XmlDumper extends AbstractDumper
      */
     public const EXTENSION = 'xml';
 
-    /**
-     * {@inheritdoc}
-     */
     protected static $optionsDef = [
         // encoding
         'encoding' => 'UTF-8',
@@ -33,8 +30,6 @@ final class XmlDumper extends AbstractDumper
     ];
 
     /**
-     * {@inheritdoc}
-     *
      * @see https://github.com/spatie/array-to-xml
      */
     public function pureDump(array $array): string

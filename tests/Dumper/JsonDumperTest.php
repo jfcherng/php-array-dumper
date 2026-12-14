@@ -4,21 +4,18 @@ declare(strict_types=1);
 
 namespace Jfcherng\ArrayDumper\Test\Dumper;
 
+use Jfcherng\ArrayDumper\Dumper\JsonDumper;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
- * @coversNothing
- *
  * @internal
  */
-final class JsonDumperTest extends AbstractDumperTest
+#[CoversClass(JsonDumper::class)]
+final class JsonDumperTest extends AbstractDumperTestCase
 {
-    /**
-     * {@inheritdoc}
-     */
     protected static $dumperName = 'json';
 
-    /**
-     * {@inheritdoc}
-     */
     protected static $dumperOptions = [
         'flags' => \JSON_UNESCAPED_UNICODE,
         'indent' => 4,
@@ -26,11 +23,23 @@ final class JsonDumperTest extends AbstractDumperTest
     ];
 
     /**
+     * Test JsonDumper::dump().
+     *
+     * @param array  $input  the input
+     * @param string $output the expected output
+     */
+    #[DataProvider('provideDumpCases')]
+    public function testDump(array $input, string $output): void
+    {
+        self::assertSame($output, self::$dumper->dump($input));
+    }
+
+    /**
      * Provides testcases.
      *
      * @return array the testcases
      */
-    public function dumperDumpDataProvider(): array
+    public static function provideDumpCases(): iterable
     {
         return [
             [
@@ -56,19 +65,5 @@ final class JsonDumperTest extends AbstractDumperTest
                 EOT,
             ],
         ];
-    }
-
-    /**
-     * Test JsonDumper::dump().
-     *
-     * @covers \Jfcherng\ArrayDumper\Dumper\JsonDumper::dump
-     * @dataProvider dumperDumpDataProvider
-     *
-     * @param array  $input  the input
-     * @param string $output the expected output
-     */
-    public function testDump(array $input, string $output): void
-    {
-        static::assertSame($output, static::$dumper->dump($input));
     }
 }
